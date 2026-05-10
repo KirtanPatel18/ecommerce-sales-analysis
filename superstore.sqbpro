@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="superstore.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2465"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="orders" custom_title="0" dock_id="1" table="4,6:mainorders"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011300ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">/*SELECT 
+  COUNT(DISTINCT &quot;Order ID&quot;) AS total_orders,
+  ROUND(SUM(Sales), 2) AS total_sales,
+  ROUND(SUM(Profit), 2) AS total_profit,
+  ROUND(SUM(Profit) * 100.0 / SUM(Sales), 2) AS profit_margin_pct
+FROM orders; 
+
+SELECT 
+  Region,
+  ROUND(SUM(Sales), 2) AS total_sales,
+  ROUND(SUM(Profit), 2) AS total_profit,
+  ROUND(SUM(Profit) * 100.0 / SUM(Sales), 2) AS profit_margin_pct
+FROM orders
+GROUP BY Region
+ORDER BY total_sales DESC; 
+
+SELECT 
+  &quot;Product Name&quot;,
+  Category,
+  ROUND(SUM(Sales), 2) AS total_sales,
+  ROUND(SUM(Profit), 2) AS total_profit
+FROM orders
+GROUP BY &quot;Product Name&quot;
+ORDER BY total_profit DESC
+LIMIT 10; 
+
+SELECT 
+  &quot;Product Name&quot;,
+  Category,
+  ROUND(SUM(Sales), 2) AS total_sales,
+  ROUND(SUM(Profit), 2) AS total_profit
+FROM orders
+GROUP BY &quot;Product Name&quot;
+ORDER BY total_profit ASC
+LIMIT 10; 
+
+SELECT 
+  Category,
+  &quot;Sub-Category&quot;,
+  ROUND(SUM(Sales), 2) AS total_sales,
+  ROUND(SUM(Profit), 2) AS total_profit,
+  ROUND(AVG(Discount) * 100, 2) AS avg_discount_pct
+FROM orders
+GROUP BY Category, &quot;Sub-Category&quot;
+ORDER BY Category, total_profit DESC; 
+
+SELECT 
+  strftime('%Y-%m', &quot;Order Date&quot;) AS month,
+  ROUND(SUM(Sales), 2) AS monthly_sales,
+  ROUND(SUM(SUM(Sales)) OVER (ORDER BY strftime('%Y-%m', &quot;Order Date&quot;)), 2) AS cumulative_sales
+FROM orders
+GROUP BY month
+ORDER BY month; 
+
+SELECT 
+  Segment,
+  COUNT(DISTINCT &quot;Customer ID&quot;) AS total_customers,
+  ROUND(SUM(Sales), 2) AS total_sales,
+  ROUND(SUM(Profit), 2) AS total_profit,
+  ROUND(SUM(Sales) / COUNT(DISTINCT &quot;Customer ID&quot;), 2) AS avg_sales_per_customer
+FROM orders
+GROUP BY Segment
+ORDER BY total_sales DESC; */
+
+SELECT 
+  &quot;Sub-Category&quot;,
+  ROUND(AVG(Discount) * 100, 2) AS avg_discount_pct,
+  ROUND(SUM(Profit), 2) AS total_profit,
+  RANK() OVER (ORDER BY AVG(Discount) DESC) AS discount_rank
+FROM orders
+GROUP BY &quot;Sub-Category&quot;
+ORDER BY avg_discount_pct DESC;</sql><current_tab id="0"/></tab_sql></sqlb_project>
