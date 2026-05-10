@@ -50,19 +50,19 @@ Built using **SQL** for querying, **Python (pandas + seaborn)** for EDA, and **P
 ## 🐍 Python EDA — Key Charts
 
 ### 1. Monthly Sales Trend
-![Monthly Sales](notebooks/charts/monthly_sales.png)
+![Monthly Sales](notebook/charts/monthly_sales.png)
 > Sales show strong seasonality — peak months consistently in Q4 (Oct–Dec)
 
 ### 2. Profit by Category
-![Profit by Category](notebooks/charts/profit_by_category.png)
+![Profit by Category](notebook/charts/profit_by_category.png)
 > Technology is the most profitable category; Furniture has high sales but thin margins
 
 ### 3. Discount vs Profit
-![Discount vs Profit](notebooks/charts/discount_vs_profit.png)
+![Discount vs Profit](notebook/charts/discount_vs_profit.png)
 > Clear negative correlation — orders with discount above 40% almost always result in losses
 
 ### 4. Region Sales vs Profit
-![Region Analysis](notebooks/charts/region_analysis.png)
+![Region Analysis](notebook/charts/region_analysis.png)
 > West leads in both sales and profit margin (15%); Central underperforms at only 8% margin
 
 ---
